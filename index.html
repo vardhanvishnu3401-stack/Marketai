@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>MarketAI - AI Marketing Assistant</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f6f7fb;
+  color:#171923
+}
+nav{
+  background:white;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #eee
+}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#6c4df6}
+
+.hero{
+  text-align:center;
+  padding:65px 20px;
+  background:linear-gradient(135deg,#f5f0ff,#eef8ff)
+}
+.hero h1{
+  font-size:48px;
+  margin:0 0 15px
+}
+.hero p{
+  font-size:18px;
+  color:#666;
+  max-width:650px;
+  margin:auto;
+  line-height:1.6
+}
+
+.container{
+  width:90%;
+  max-width:950px;
+  margin:35px auto
+}
+.card{
+  background:white;
+  padding:28px;
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.06)
+}
+.card h2{margin-top:0}
+
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px
+}
+.full{grid-column:1/-1}
+
+label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:8px
+}
+input,textarea,select{
+  width:100%;
+  padding:14px;
+  border:1px solid #ddd;
+  border-radius:10px;
+  font-size:15px
+}
+textarea{min-height:110px}
+
+button{
+  margin-top:20px;
+  padding:14px 22px;
+  border:0;
+  border-radius:10px;
+  background:#6c4df6;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer
+}
+
+#result{
+  display:none;
+  margin-top:25px
+}
+
+.result-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px
+}
+.result-box{
+  background:#fafaff;
+  border:1px solid #e7e7ef;
+  border-radius:14px;
+  padding:18px
+}
+.result-box h3{margin-top:0}
+
+li{
+  margin-bottom:10px;
+  line-height:1.5
+}
+
+@media(max-width:700px){
+  .grid,.result-grid{grid-template-columns:1fr}
+  .full{grid-column:auto}
+  .hero h1{font-size:38px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Market<span>AI</span></div>
+  <div>AI Marketing Assistant</div>
+</nav>
+
+<section class="hero">
+  <h1>Grow Your Business with AI</h1>
+  <p>
+    Create marketing strategies, content ideas and promotion plans
+    for your business in seconds.
+  </p>
+</section>
+
+<main class="container">
+
+<div class="card">
+
+<h2>🚀 Create Your Marketing Plan</h2>
+
+<div class="grid">
+
+<div>
+<label>Business Name</label>
+<input id="business" placeholder="Example: Sri Lakshmi Fashions">
+</div>
+
+<div>
+<label>Business Type</label>
+<input id="type" placeholder="Example: Clothing">
+</div>
+
+<div>
+<label>Location</label>
+<input id="location" placeholder="Example: Vijayawada">
+</div>
+
+<div>
+<label>Target Customers</label>
+<input id="audience" placeholder="Example: Students and families">
+</div>
+
+<div>
+<label>Marketing Goal</label>
+<select id="goal">
+<option>Get more customers</option>
+<option>Increase sales</option>
+<option>Grow social media</option>
+<option>Build brand awareness</option>
+</select>
+</div>
+
+<div>
+<label>Monthly Budget</label>
+<input id="budget" placeholder="Example: ₹10,000">
+</div>
+
+<div class="full">
+<label>Tell us about your business</label>
+<textarea id="details"
+placeholder="Describe your products, services, offers and business..."></textarea>
+</div>
+
+</div>
+
+<button onclick="generatePlan()">
+✨ Generate Marketing Plan
+</button>
+
+</div>
+
+<div id="result" class="card">
+
+<h2>🎯 Your Marketing Plan</h2>
+
+<p id="summary"></p>
+
+<div class="result-grid">
+
+<div class="result-box">
+<h3>🎯 Target Audience</h3>
+<p id="audienceResult"></p>
+</div>
+
+<div class="result-box">
+<h3>💡 Marketing Strategy</h3>
+<ul id="strategy"></ul>
+</div>
+
+<div class="result-box">
+<h3>📱 Content Ideas</h3>
+<ul id="content"></ul>
+</div>
+
+<div class="result-box">
+<h3>📢 Promotion Ideas</h3>
+<ul id="promotion"></ul>
+</div>
+
+</div>
+</div>
+
+</main>
+
+<script>
+
+function addItems(id,items){
+document.getElementById(id).innerHTML=
+items.map(item=>"<li>"+item+"</li>").join("");
+}
+
+function generatePlan(){
+
+let business=document.getElementById("business").value||"Your Business";
+let type=document.getElementById("type").value||"your industry";
+let location=document.getElementById("location").value||"your area";
+let audience=document.getElementById("audience").value||"local customers";
+let goal=document.getElementById("goal").value;
+let budget=document.getElementById("budget").value||"your planned budget";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("summary").innerHTML=
+"<strong>"+business+"</strong> is a "+
+type+" business in "+location+
+". Your main goal is <strong>"+goal+
+"</strong>. Suggested budget: <strong>"+budget+"</strong>.";
+
+document.getElementById("audienceResult").innerHTML=
+"Focus your marketing on <strong>"+audience+
+"</strong>. Understand their needs, problems and buying reasons.";
+
+addItems("strategy",[
+"Create a clear offer for your target customers.",
+"Post useful content consistently on social media.",
+"Use local marketing around "+location+" when appropriate.",
+"Track enquiries, leads and sales."
+]);
+
+addItems("content",[
+"Explain the top 3 problems your business solves.",
+"Show behind-the-scenes content.",
+"Create a customer FAQ post.",
+"Show your product or service with a clear call-to-action."
+]);
+
+addItems("promotion",[
+"Create a limited-time introductory offer.",
+"Give existing customers a referral reward.",
+"Create a bundle or combo offer.",
+"Run a social-media engagement campaign."
+]);
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
